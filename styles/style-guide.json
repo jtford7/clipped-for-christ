@@ -1,0 +1,337 @@
+{
+ "name": "Approved short-form video style",
+ "updated": "2026-12-04",
+ "canvas": {
+  "width": 1080,
+  "height": 1920
+ },
+ "top_shift": {
+  "px": 120,
+  "added": "2026-12-04 (Jacob)",
+  "why": "TikTok's Following/For You bar was covering the top of the hook, and the bottom of the frame had spare black space. The hook and footage (and the S1 frame) move down by this many pixels; captions keep their place unless the footage would overlap them.",
+  "applies_to": "New renders only (render-v2, render-v2-cutaways, render-sermon-cinematic, render-storybook). Clips rendered before 2026-12-04 keep the old layout.",
+  "override": "An edit spec can set \"top_shift_px\" to use a different value for that clip."
+ },
+ "titles": {
+  "color": "#C2CBFF",
+  "font": "/System/Library/Fonts/Avenir Next.ttc",
+  "weight": "bold",
+  "uppercase": true,
+  "alignment": "center",
+  "center_x": 540,
+  "minimum_top_y": 200,
+  "opening_duration_seconds": null,
+  "outline_color": "#10121B",
+  "outline_pixels_over_video": 3,
+  "placement": "Below TikTok feed/navigation controls. Fit size and wrapping to avoid the face and important gestures; review each source camera change.",
+  "persistent_hook": true,
+  "hook": "Short question or claim, e.g. 'IS GOD REFINING YOU?'. On screen for the whole clip. Series parts add 'PART X/Y' and from part 2 a recap line.",
+  "color_note": "Periwinkle #C2CBFF remains the default for clips without a preset; electric_periwinkle is the brighter replacement."
+ },
+ "fullscreen": {
+  "use_when": "A speaker can fill 9:16 while preserving the relevant content.",
+  "opening_title_only": false,
+  "persistent_header": false,
+  "onscreen_source_hashtag": false,
+  "captions": "White outlined captions over the video, broken at phrase boundaries, 1-2 lines, about 3-7 words per panel.",
+  "persistent_hook": true
+ },
+ "wide_content": {
+  "use_when": "Multiple participants, Scripture, screen shares, or important gestures need a wider view.",
+  "persistent_header": true,
+  "onscreen_source_hashtag": true,
+  "header_alignment": "center",
+  "context_alignment": "center",
+  "preserve_source_context": true,
+  "name": "stacked"
+ },
+ "branding": {
+  "clipped_for_christ_labels": false,
+  "watermark": false
+ },
+ "debates_and_responses": {
+  "show": [
+   "who is involved",
+   "the point being discussed"
+  ],
+  "verify_identity_from_source": true,
+  "display_names_are_not_verified_legal_names": true,
+  "distinguish_debate_opponents_from_question_callers": true
+ },
+ "descriptions": {
+  "preserve_existing_copy": true,
+  "source_credit": "Source channel hashtag",
+  "original_video_links": false,
+  "at_mentions": false,
+  "internal_source_urls": true,
+  "structure": [
+   "hook line",
+   "2-4 sentence devotional with Scripture",
+   "specific question to the viewer",
+   "Part X of Y (series only)",
+   "source hashtag + #jesus #god #faith #christiantiktok #gospel"
+  ],
+  "standard_hashtags": [
+   "#jesus",
+   "#god",
+   "#faith",
+   "#christiantiktok",
+   "#gospel"
+  ]
+ },
+ "format_version": 2,
+ "clip_length": {
+  "typical_seconds": [
+   60,
+   180
+  ],
+  "max_single_seconds": 180,
+  "over_max": "split into a multi-part series posted back to back",
+  "rule": "Context before length. Start on the setup, end on the resolution. Read at least 2 min of transcript either side."
+ },
+ "captions": {
+  "break_on": "phrase boundaries",
+  "max_lines": 2,
+  "words_per_panel": [
+   3,
+   7
+  ]
+ },
+ "style_presets": {
+  "note": "Adopted 2026-11-30 (Jacob). One preset per content lane. Every bright color needs a dark outline or a solid block behind it. Max two bright colors per clip: one for the hook, one for keywords.",
+  "highlighter": {
+   "id": "A1",
+   "lane": "Teaching on hard truths",
+   "hook": {
+    "font": "/System/Library/Fonts/Supplemental/Futura.ttc",
+    "weight": "bold",
+    "uppercase": true,
+    "color": "#111111",
+    "block_background": "#FFE14D",
+    "block_padding_px": [
+     8,
+     18
+    ]
+   },
+   "captions": {
+    "font": "/System/Library/Fonts/Supplemental/Futura.ttc",
+    "weight": "bold",
+    "color": "#FFFFFF",
+    "outline_color": "#000000",
+    "keyword_color": "#FFE14D"
+   },
+   "progress_bar": {
+    "color": "#FFE14D",
+    "position": "under_hook"
+   }
+  },
+  "electric_periwinkle": {
+   "id": "C1",
+   "lane": "General teaching, grace, doctrine",
+   "hook": {
+    "font": "/System/Library/Fonts/Avenir Next.ttc",
+    "weight": "heavy",
+    "uppercase": true,
+    "color": "#B3BEFF",
+    "outline_color": "#0B0D1A",
+    "outline_px": 4
+   },
+   "captions": {
+    "font": "/System/Library/Fonts/Avenir Next.ttc",
+    "weight": "heavy",
+    "color": "#FFFFFF",
+    "outline_color": "#000000",
+    "active_word_pill": {
+     "background": "#3DF5FF",
+     "text": "#04232A"
+    }
+   },
+   "progress_bar": {
+    "color": "#3DF5FF",
+    "position": "under_hook"
+   }
+  },
+  "debate_red_chip": {
+   "id": "D1",
+   "lane": "Apologetics and debate",
+   "layout": "stacked",
+   "hook": {
+    "font": "/System/Library/Fonts/Avenir Next Condensed.ttc",
+    "weight": "heavy",
+    "uppercase": true,
+    "color": "#FFFFFF",
+    "area": "top_band"
+   },
+   "matchup_chip": {
+    "background": "#FF3B5C",
+    "text": "#FFFFFF",
+    "uppercase": true,
+    "example": "CHRISTIAN VS MUSLIM APOLOGIST"
+   },
+   "captions": {
+    "font": "/System/Library/Fonts/Avenir Next.ttc",
+    "weight": "heavy",
+    "color": "#FFFFFF",
+    "outline_color": "#000000",
+    "scripture_color": "#FFE14D"
+   },
+   "progress_bar": {
+    "color": "#FF3B5C",
+    "position": "top_band_bottom_edge"
+   }
+  },
+  "progress_bar": {
+   "height_px": 8,
+   "track": "rgba(255,255,255,0.2)",
+   "text": false,
+   "status": "testing on about half of clips for two weeks; compare completion rate"
+  },
+  "hold_for_2x_label": false,
+  "sermon_cinematic": {
+   "id": "S1",
+   "name": "Sermon cinematic, Midnight Gold",
+   "lane": "Preaching clips (one preacher, sermon footage)",
+   "adopted": "2026-11-30 (Jacob)",
+   "reference": "styles/references.md (@yourowncross); inspiration only, do not copy their art, colors, frame or mark",
+   "mockups": "styles/mockups/sermon-cinematic/ (midnight-gold files)",
+   "page_background": "#06080E",
+   "frame": {
+    "box_px": [
+     40,
+     330,
+     1040,
+     1500
+    ],
+    "corner_radius_px": 46,
+    "grade": {
+     "saturation": 0.45,
+     "contrast": 1.2,
+     "brightness": 0.0,
+     "tint": "#121E3C",
+     "tint_mix": 0.25,
+     "vignette": true,
+     "vignette_angle": "PI/6",
+     "note": "Tuned 2026-11-30 after fixing the blend order (tint on top).",
+     "gamma": 1.0
+    }
+   },
+   "hook": {
+    "font": "/System/Library/Fonts/Supplemental/Baskerville.ttc",
+    "face_index": 4,
+    "face": "SemiBold",
+    "size_px": 50,
+    "uppercase": false,
+    "color": "#F4ECDC",
+    "top_y": 175,
+    "persistent": true
+   },
+   "captions": {
+    "style": "stacked beside the speaker, 2-3 lines, never over the face",
+    "lead_in": {
+     "font": "/System/Library/Fonts/Supplemental/Baskerville.ttc",
+     "face": "Italic",
+     "size_px": 46
+    },
+    "emphasis_word": {
+     "font": "/System/Library/Fonts/Supplemental/Baskerville.ttc",
+     "face": "Bold",
+     "size_px": 112,
+     "color": "#E9B95C"
+    },
+    "rest": {
+     "font": "/System/Library/Fonts/Supplemental/Baskerville.ttc",
+     "face": "SemiBold",
+     "size_px": 64
+    },
+    "color": "#F4ECDC",
+    "edge": "2 px black stroke"
+   },
+   "cutaways": {
+    "style": "flat symbolic illustration of the sermon's own image, in navy #101A30 and gold #E9B95C with cream figures",
+    "source": "AI-generated shots (Jacob, 2026-11-30). Every generation costs money: get Jacob's OK on the shot list and estimated cost before generating.",
+    "rule": "Cutaways illustrate what the preacher is saying; the audio is never cut for them. Creation B-roll (creation_broll) is the active source; AI shots stay on hold.",
+    "shot_rules": "2-4 cutaways per clip, 2-4 s each, flat symbolic illustration (no realistic faces, no depictions of Jesus's face), Midnight Gold palette, 9:16 sized to the frame box.",
+    "provider": {
+     "name": "gemini",
+     "model": "omni-1.2-flash",
+     "chosen": "2026-11-30 (Jacob)",
+     "quoted_cost": "$0.70 per shot (10 s billing minimum), vendor-page price as of 2026-11-12, not invoice-checked",
+     "key": "GEMINI_API_KEY in the Final Cut tool's environment; never pasted in chat"
+    },
+    "status": "ON HOLD (Jacob, 2026-11-30): no AI spending for now. Until then, S1 clips run without cutaways. Do not request quotes or generate unless Jacob asks.",
+    "future_idea": "Fully AI-animated visuals for a specific sermon clip: the real sermon audio, with an animated sequence over all of it instead of footage.",
+    "creation_broll": {
+     "status": "ACTIVE (Jacob, 2026-12-01). Free stock footage of God's creation; no AI spending needed.",
+     "library": "broll/creation/ (catalog.json lists every clip with source page, creator, license and used_in)",
+     "reference": "TikTok @oursaviorking (sermon footage intercut with golden-hour nature). Inspiration only.",
+     "sources_allowed": [
+      "Pexels (pexels.com/license)",
+      "Pixabay (content license)",
+      "Mixkit (free stock video license)",
+      "Coverr",
+      "NASA / NOAA public-domain footage"
+     ],
+     "sources_forbidden": "Never take nature footage from other creators' TikTok, YouTube or Instagram posts, the reference channel included.",
+     "themes": {
+      "light-and-dawn": "light, hope, new mercies, God's faithfulness, 'the light shines in the darkness'",
+      "majesty": "God's greatness, creation, Psalm 19:1, Psalm 8, sovereignty",
+      "storms-and-calm": "suffering, trials, fear, Jesus calming the storm, peace after the storm",
+      "refining-fire": "refining, holiness, trials as fire, the fear of the Lord, judgment",
+      "new-life-and-grace": "new birth, growth, harvest, grace like rain, sowing and reaping",
+      "shepherd-and-pasture": "the Good Shepherd, Psalm 23, lost sheep, being led",
+      "silhouettes-at-sunset": "repentance, running back to God, walking with Him, prayer moments"
+     },
+     "shot_rules": "2-4 cutaways per clip, 2-4 s each, audio never cut. Match the cutaway to what the preacher is saying at that moment. Use the 4 s around the clip's midpoint or its best motion, not the first frames.",
+     "grade": "Apply the S1 frame grade (saturation, contrast, navy tint, vignette) so cutaways match the sermon footage. Place them in the same rounded frame box.",
+     "content_rules": "No recognizable faces (silhouettes, backs and distant figures are fine). Nothing that could be read as a depiction of Jesus (e.g. a robed figure with a staff). No meditation, yoga, 'universe energy', other-religion worship or rosary imagery. Creation points to the Creator.",
+     "records": "When a clip uses a cutaway, add the clip id to that entry's used_in in broll/creation/catalog.json. Avoid reusing the same shot in back-to-back posts."
+    }
+   },
+   "progress_bar": {
+    "color": "#E9B95C",
+    "position": "under_frame",
+    "height_px": 6
+   },
+   "music": "quiet, slow, somber instrumental from music/approved/ (or a TikTok library sound added in the app)",
+   "mark_or_watermark": false
+  },
+  "storybook_cutaway": {
+   "id": "S2",
+   "name": "Storybook cutaway",
+   "lane": "Preaching clips where the preacher tells or reads a Bible story",
+   "adopted": "2026-12-03 (Jacob: 'Truly loving this - 1 of these should be posted every week')",
+   "cadence": "One a week, Sundays 6 PM ET, TikTok and YouTube (automation/daily-scheduler.md)",
+   "renderer": "scripts/render-storybook.py; shots in scripts/cartoon_shots.py (toolkit scripts/cartoon.py)",
+   "frame": "9:16 throughout. The sermon is a full-frame speaker crop, dropped 140 px so the hook never covers the face. Wide stage shots switch automatically to the full 16:9 shot over a blurred fill.",
+   "animation": {
+    "style": "Hand-built flat 2D cartoon: ink outlines, flat colours, simple rigs, parallax hills, slow push-ins, drawn at 15 fps ('on twos')",
+    "cuts": "Hard cuts to animation on the words that tell the story; back to the preacher for his application. The sermon audio never stops. Roughly 40-55% of the runtime is animation.",
+    "depiction": "Never depict Jesus (Jacob, 2026-12-03). Symbols only: a lamb in light, an empty cross, an empty tomb, light. Old Testament and parable characters are fine.",
+    "cost": "None: drawn in code, no AI generation"
+   },
+   "hook": {
+    "font": "Baskerville Bold",
+    "size_px": 78,
+    "color": "#FFF6E6",
+    "top_y": 214,
+    "band": "soft dark gradient over the top 560 px",
+    "persistent": true
+   },
+   "captions": {
+    "font": "Avenir Next Bold",
+    "size_px": 62,
+    "color": "#FFF6E6",
+    "key_word": "#F5C04A",
+    "stroke": "7 px black",
+    "centre_y": 1400,
+    "rule": "phrase panels, 1-2 lines"
+   },
+   "progress_bar": {
+    "y": 160,
+    "color": "#F5C04A",
+    "track": "white 27%"
+   },
+   "audio": "loudnorm I=-14 LUFS, TP -1.5 dB"
+  }
+ }
+}

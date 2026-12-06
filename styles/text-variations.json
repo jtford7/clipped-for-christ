@@ -1,0 +1,32 @@
+{
+  "soft-caption": {
+    "name": "Soft Caption",
+    "text_only": true,
+    "use_for": "Reflective teaching, prayer, and testimony",
+    "background": "#151922",
+    "ink": "#FFFFFF",
+    "muted": "#C8CEDD",
+    "accent": "#C2CBFF",
+    "caption_background": "#272F43",
+    "title_weight": 5,
+    "caption_weight": 5,
+    "uppercase_title": false,
+    "caption_box": true,
+    "highlight_words": []
+  },
+  "keyword-emphasis": {
+    "name": "Keyword Emphasis",
+    "text_only": true,
+    "use_for": "Questions, apologetics, and direct gospel explanations",
+    "background": "#151922",
+    "ink": "#FFFFFF",
+    "muted": "#C8CEDD",
+    "accent": "#C2CBFF",
+    "caption_background": "#272F43",
+    "title_weight": 8,
+    "caption_weight": 8,
+    "uppercase_title": true,
+    "caption_box": false,
+    "highlight_words": ["god", "jesus", "christ", "sins", "heaven", "trust", "saved", "sacrifice"]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "quiet-grace": {
+    "name": "Quiet Grace",
+    "use_for": "Prayer, encouragement, testimony, and reflective gospel explanations",
+    "background": "#F3EFE6",
+    "ink": "#252C2B",
+    "muted": "#59625C",
+    "accent": "#66765E",
+    "caption_background": "#E6E4DA",
+    "title_weight": 5,
+    "caption_weight": 5,
+    "uppercase_title": false,
+    "motion": "Static framing; original meaningful pauses preserved"
+  },
+  "clear-answer": {
+    "name": "Clear Answer",
+    "use_for": "Questions, apologetics, and direct teaching",
+    "background": "#151922",
+    "ink": "#FFFFFF",
+    "muted": "#C8CEDD",
+    "accent": "#C2CBFF",
+    "caption_background": "#272F43",
+    "title_weight": 8,
+    "caption_weight": 8,
+    "uppercase_title": true,
+    "motion": "Static question header; emphasis through typography, with no added cuts"
+  }
+}

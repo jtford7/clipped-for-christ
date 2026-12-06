@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clip review · Clipped For Christ</title>
+<style>
+  :root {
+    --bg: #0f1117; --panel: #181b24; --line: #272b38; --text: #e8eaf2; --muted: #8b90a3;
+    --accent: #c2cbff; --ok: #4fc58a; --ok-bg: #12301f; --warn: #f0a24a; --warn-bg: #36240f; --bad: #ef6a6a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Avenir Next", sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; background: rgba(15,17,23,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .bar { max-width: 1040px; margin: 0 auto; padding: 14px 20px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  h1 { font-size: 17px; margin: 0; font-weight: 650; letter-spacing: .01em; }
+  h1 span { color: var(--accent); }
+  .progress { flex: 1; min-width: 180px; display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; }
+  .track { flex: 1; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+  .fill { height: 100%; background: var(--accent); width: 0; transition: width .3s; }
+  .tabs { display: flex; gap: 4px; }
+  .tabs button { background: none; border: 1px solid transparent; color: var(--muted); padding: 5px 11px; border-radius: 7px; font: inherit; font-size: 13px; cursor: pointer; }
+  .tabs button.on { border-color: var(--line); background: var(--panel); color: var(--text); }
+  main { max-width: 1040px; margin: 0 auto; padding: 20px; }
+  .help { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
+  .series-head { margin: 26px 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+  .card { display: grid; grid-template-columns: 252px 1fr; gap: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 16px; }
+  .card.approved { border-color: #24563b; }
+  .card.recut { border-color: #5a3c17; }
+  video { width: 252px; aspect-ratio: 9/16; background: #000; border-radius: 10px; display: block; }
+  .listen { margin-top: 8px; height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+  .listen i { display: block; height: 100%; width: 0; background: var(--ok); }
+  .listen-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .title { font-size: 19px; font-weight: 700; margin: 0 0 6px; letter-spacing: .01em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .chip { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: #222634; color: var(--muted); }
+  .chip.due { background: var(--warn-bg); color: var(--warn); }
+  .chip.state-approved { background: var(--ok-bg); color: var(--ok); }
+  .chip.state-recut { background: var(--warn-bg); color: var(--warn); }
+  .desc { white-space: pre-wrap; font-size: 14px; color: #c9ccd8; background: #13151d; border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; margin: 0 0 12px; max-height: 160px; overflow: auto; }
+  .src { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .src a { color: var(--accent); }
+  textarea { width: 100%; min-height: 64px; resize: vertical; background: #13151d; color: var(--text); border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; font: inherit; font-size: 14px; }
+  textarea:focus { outline: 2px solid #3d4566; border-color: transparent; }
+  .actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+  .actions button { font: inherit; font-size: 14px; font-weight: 600; border-radius: 9px; padding: 8px 16px; cursor: pointer; border: 1px solid var(--line); background: #222634; color: var(--text); }
+  .actions .approve { background: var(--ok); border-color: var(--ok); color: #06210f; }
+  .actions .recut { background: none; border-color: var(--warn); color: var(--warn); }
+  .actions .mark { font-weight: 500; font-size: 13px; padding: 6px 11px; }
+  .actions button:disabled { opacity: .5; cursor: default; }
+  .decided { font-size: 13px; color: var(--muted); }
+  .empty { text-align: center; color: var(--muted); padding: 60px 0; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #222634; border: 1px solid var(--line); padding: 9px 16px; border-radius: 9px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+  @media (max-width: 640px) { .card { grid-template-columns: 1fr; } video { width: 100%; max-width: 320px; margin: 0 auto; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1>Clip review · <span>Clipped For Christ</span></h1>
+    <div class="progress"><div class="track"><div class="fill" id="fill"></div></div><span id="count"></span></div>
+    <div class="tabs" id="tabs">
+      <button data-f="pending" class="on">To listen</button>
+      <button data-f="approved">Approved</button>
+      <button data-f="recut">Re-cut</button>
+      <button data-f="all">All</button>
+    </div>
+  </div>
+</header>
+<main>
+  <p class="help">Listen to each clip all the way through. <b>Approve</b> clears it for scheduling. <b>Re-cut</b> sends it back with your note. Press “Mark time” while it plays to note exactly where something goes wrong. Clips already scheduled in Buffer are shown first, soonest first.</p>
+  <div id="list"></div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+let clips = [], filter = "pending";
+const played = {}; // clipId -> {secs, last}
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = s => { s = Math.max(0, Math.round(s || 0)); return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`; };
+const when = iso => new Date(iso).toLocaleString(undefined, {weekday:"short", month:"short", day:"numeric", hour:"numeric", minute:"2-digit"});
+
+function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1800); }
+
+async function load() {
+  const r = await fetch("/api/queue"); clips = (await r.json()).clips;
+  clips.sort((a, b) => {
+    const sa = a.series || "", sb = b.series || "";
+    if (a.scheduledFor && b.scheduledFor && a.scheduledFor !== b.scheduledFor) return a.scheduledFor < b.scheduledFor ? -1 : 1;
+    if (!!a.scheduledFor !== !!b.scheduledFor) return a.scheduledFor ? -1 : 1;
+    if (sa !== sb) return sa < sb ? -1 : 1;
+    if ((a.part || 0) !== (b.part || 0)) return (a.part || 0) - (b.part || 0);
+    return (a.addedAt || "") < (b.addedAt || "") ? -1 : 1;
+  });
+  render();
+}
+
+function render() {
+  const live = clips.filter(c => c.state !== "missing");
+  const done = live.filter(c => c.state !== "pending").length;
+  document.getElementById("count").textContent = `${done} of ${live.length} reviewed`;
+  document.getElementById("fill").style.width = live.length ? `${100 * done / live.length}%` : "0";
+  const shown = clips.filter(c => filter === "all" || c.state === filter);
+  const list = document.getElementById("list");
+  if (!shown.length) { list.innerHTML = `<div class="empty">${filter === "pending" ? "Nothing waiting. You're caught up." : "No clips here yet."}</div>`; return; }
+  let html = "", lastSeries = null;
+  for (const c of shown) {
+    if (c.series && c.series !== lastSeries) html += `<div class="series-head">Series: ${esc(c.series)} · post back to back</div>`;
+    lastSeries = c.series;
+    const chips = [];
+    if (c.series) chips.push(`<span class="chip">Part ${c.part}/${c.parts}</span>`);
+    if (c.durationSeconds) chips.push(`<span class="chip">${fmt(c.durationSeconds)}</span>`);
+    if (c.scheduledFor && c.state === "pending") chips.push(`<span class="chip due">Already in Buffer · posts ${esc(when(c.scheduledFor))}</span>`);
+    if (c.state === "approved") chips.push(`<span class="chip state-approved">Approved</span>`);
+    if (c.state === "recut") chips.push(`<span class="chip state-recut">Re-cut requested</span>`);
+    if (c.state === "missing") chips.push(`<span class="chip state-recut">Export file missing</span>`);
+    const d = c.decision;
+    html += `<article class="card ${c.state}" data-id="${esc(c.id)}">
+      <div>
+        <video controls preload="metadata" playsinline src="/media/${encodeURI(c.file)}"></video>
+        <div class="listen"><i></i></div><div class="listen-label">Not played yet</div>
+      </div>
+      <div>
+        <h2 class="title">${esc(c.title)}</h2>
+        <div class="chips">${chips.join("")}</div>
+        ${c.description ? `<div class="desc">${esc(c.description)}</div>` : ""}
+        <div class="src">${c.source ? `Source: ${esc(c.source)}` : ""}${c.sourceUrl ? ` · <a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">original</a>` : ""} · <span style="opacity:.7">${esc(c.file)}</span></div>
+        <textarea placeholder="Note (required for Re-cut). e.g. “[0:42] cuts off before the answer, keep going to ‘…it is finished’”">${esc(d?.note || "")}</textarea>
+        <div class="actions">
+          <button class="mark">Mark time</button>
+          <button class="approve">Approve</button>
+          <button class="recut">Re-cut</button>
+          ${d ? `<span class="decided">${d.decision === "approved" ? "Approved" : "Re-cut"} ${esc(when(d.decidedAt))}${d.listenedToEnd ? "" : " · not fully played"}</span>` : ""}
+        </div>
+      </div>
+    </article>`;
+  }
+  list.innerHTML = html;
+  list.querySelectorAll(".card").forEach(wire);
+}
+
+function wire(card) {
+  const id = card.dataset.id, v = card.querySelector("video"), bar = card.querySelector(".listen i"), label = card.querySelector(".listen-label");
+  const note = card.querySelector("textarea");
+  played[id] ??= {secs: 0, last: null, ended: false};
+  const p = played[id];
+  const update = () => {
+    const dur = v.duration || 0;
+    const pct = dur ? Math.min(100, 100 * p.secs / dur) : 0;
+    bar.style.width = pct + "%";
+    label.textContent = p.secs === 0 ? "Not played yet" : pct >= 90 ? "Listened all the way through ✓" : `Listened ${fmt(p.secs)} of ${fmt(dur)}`;
+  };
+  v.addEventListener("timeupdate", () => {
+    const t = v.currentTime;
+    if (p.last !== null && !v.seeking) { const dt = t - p.last; if (dt > 0 && dt < 1.5) p.secs += dt; }
+    p.last = t; update();
+  });
+  v.addEventListener("seeking", () => { p.last = null; });
+  v.addEventListener("loadedmetadata", update);
+  v.addEventListener("play", () => document.querySelectorAll("video").forEach(o => { if (o !== v) o.pause(); }));
+  card.querySelector(".mark").onclick = () => {
+    note.value = (note.value ? note.value.replace(/\s*$/, "\n") : "") + `[${fmt(v.currentTime)}] `;
+    note.focus(); note.setSelectionRange(note.value.length, note.value.length);
+  };
+  const send = async decision => {
+    const listened = v.duration ? p.secs / v.duration >= 0.9 : false;
+    if (decision === "recut" && !note.value.trim()) { note.focus(); toast("Add a note saying what to fix"); return; }
+    if (decision === "approved" && !listened && !confirm("You haven't played this clip all the way through here. Approve anyway?")) return;
+    card.querySelectorAll(".actions button").forEach(b => b.disabled = true);
+    const r = await fetch("/api/decision", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({clipId: id, decision, note: note.value, listenedToEnd: listened})});
+    if (!r.ok) { toast("Couldn't save. Is the review server still running?"); card.querySelectorAll(".actions button").forEach(b => b.disabled = false); return; }
+    v.pause();
+    toast(decision === "approved" ? "Approved" : "Sent back for a re-cut");
+    await load();
+  };
+  card.querySelector(".approve").onclick = () => send("approved");
+  card.querySelector(".recut").onclick = () => send("recut");
+}
+
+document.getElementById("tabs").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  filter = b.dataset.f;
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
+  render();
+};
+load();
+</script>
+</body>
+</html>

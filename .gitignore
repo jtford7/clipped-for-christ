@@ -1,0 +1,50 @@
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+!.env.local.example
+.dev.vars
+!.dev.vars.example
+*.pem
+*.key
+secrets.toml
+# Dependencies, caches, builds
+node_modules/
+.wrangler/
+dist/
+coverage/
+*.log
+*.tsbuildinfo
+__pycache__/
+.venv/
+venv/
+# AI agent local state
+.claude/
+.codex/
+# Media and source material: never commit
+*.mp4
+*.mov
+*.m4v
+*.webm
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.flac
+*.zip
+exports/
+sources/
+broll/
+music/
+work/
+backups/
+edit-specs/**/*.json
+*-tracker.json
+review/queue.json
+review/decisions.json
+automation/logs/
